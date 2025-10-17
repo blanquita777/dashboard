@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard de Estadística Computacional - Portafolio</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjs@11.11.0/lib/browser/math.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"></script>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-chart-line"></i>
+                <span>Estadística Computacional</span>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="#home" class="nav-link active" data-section="home">
+                        <i class="fas fa-home"></i> Inicio
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#courses" class="nav-link" data-section="courses">
+                        <i class="fas fa-graduation-cap"></i> Cursos
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#portfolio" class="nav-link" data-section="portfolio">
+                        <i class="fas fa-user"></i> Portafolio
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#contact" class="nav-link" data-section="contact">
+                        <i class="fas fa-envelope"></i> Contacto
+                    </a>
+                </li>
+            </ul>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Home Section -->
+        <section id="home" class="content-section active">
+            <div class="hero-section">
+                <div class="hero-content">
+                    <h1 class="hero-title">Dashboard de Estadística Computacional</h1>
+                    <p class="hero-subtitle">Exploración interactiva de algoritmos de simulación y análisis estadístico</p>
+                    <div class="hero-buttons">
+                        <a href="#courses" class="btn btn-primary" data-section="courses">
+                            <i class="fas fa-play"></i> Explorar Cursos
+                        </a>
+                        <a href="#portfolio" class="btn btn-secondary" data-section="portfolio">
+                            <i class="fas fa-user"></i> Ver Portafolio
+                        </a>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <i class="fas fa-calculator"></i>
+                            <h3>7</h3>
+                            <p>Temas de Estudio</p>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-code"></i>
+                            <h3>15+</h3>
+                            <p>Algoritmos Implementados</p>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-chart-bar"></i>
+                            <h3>100%</h3>
+                            <p>Interactivo</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Courses Section -->
+        <section id="courses" class="content-section">
+            <div class="section-header">
+                <h2><i class="fas fa-graduation-cap"></i> Cursos Disponibles</h2>
+                <p>Explora los temas de estadística computacional organizados por módulos</p>
+            </div>
+            
+            <div class="course-grid">
+                <div class="course-card" data-course="estadistica-computacional">
+                    <div class="course-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Estadística Computacional</h3>
+                    <p>Algoritmos de simulación, generadores de números aleatorios y análisis estadístico</p>
+                    <div class="course-stats">
+                        <span><i class="fas fa-book"></i> 7 Temas</span>
+                        <span><i class="fas fa-clock"></i> 40+ Horas</span>
+                    </div>
+                    <button class="btn btn-primary" onclick="loadCourse('estadistica-computacional')">
+                        <i class="fas fa-arrow-right"></i> Entrar al Curso
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Course Content Section -->
+        <section id="course-content" class="content-section">
+            <div class="course-header">
+                <button class="btn btn-back" data-section="courses">
+                    <i class="fas fa-arrow-left"></i> Volver a Cursos
+                </button>
+                <h2 id="course-title">Estadística Computacional</h2>
+            </div>
+
+            <div class="course-navigation">
+                <div class="topic-sidebar">
+                    <h3>Temas del Curso</h3>
+                    <ul class="topic-list">
+                        <li><a href="#" class="topic-link active" data-topic="introduccion">
+                            <i class="fas fa-play-circle"></i> 1. Introducción a la Simulación
+                        </a></li>
+                        <li><a href="#" class="topic-link" data-topic="lcg">
+                            <i class="fas fa-dice"></i> 2. Generador Lineal Congruencial (LCG)
+                        </a></li>
+                        <li><a href="#" class="topic-link" data-topic="boxmuller">
+                            <i class="fas fa-exchange-alt"></i> 3. Transformación Box-Muller
+                        </a></li>
+                        <li><a href="#" class="topic-link" data-topic="montecarlo">
+                            <i class="fas fa-calculator"></i> 4. Métodos Monte Carlo
+                        </a></li>
+                        <li><a href="#" class="topic-link" data-topic="pruebas">
+                            <i class="fas fa-check-circle"></i> 5. Pruebas de Bondad de Ajuste
+                        </a></li>
+                        <li><a href="#" class="topic-link" data-topic="colas">
+                            <i class="fas fa-users"></i> 6. Teoría de Colas
+                        </a></li>
+                        <li><a href="#" class="topic-link" data-topic="promodel">
+                            <i class="fas fa-cogs"></i> 7. Simulación con ProModel
+                        </a></li>
+                    </ul>
+                </div>
+
+                <div class="topic-content">
+                    <!-- Topic content will be loaded dynamically -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Portfolio Section -->
+        <section id="portfolio" class="content-section">
+            <div class="section-header">
+                <h2><i class="fas fa-user"></i> Mi Portafolio</h2>
+                <p>Conoce más sobre mi trabajo en estadística computacional</p>
+            </div>
+            
+            <div class="portfolio-content">
+                <div class="profile-card">
+                    <div class="profile-image">
+                        <img src="imagen.png" alt="Blanca Kenyi Escobedo Arapa" class="profile-img">
+                        
+                    </div>
+                    <h3>Blanca Kenyi Escobedo Arapa</h3>
+                    <p>Desarrolladora de algoritmos de simulación y análisis estadístico</p>
+                    
+                    <div class="skills">
+                        <h4>Habilidades Técnicas</h4>
+                        <div class="skill-tags">
+                            <span class="skill-tag">JavaScript</span>
+                            <span class="skill-tag">Python</span>
+                            <span class="skill-tag">R</span>
+                            <span class="skill-tag">Simulación</span>
+                            <span class="skill-tag">Estadística</span>
+                            <span class="skill-tag">Visualización</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="projects-grid">
+                    <div class="project-card">
+                        <h4>Dashboard de Simulación</h4>
+                        <p>Implementación completa de algoritmos de simulación con visualizaciones interactivas</p>
+                        <div class="project-tech">
+                            <span>HTML5</span>
+                            <span>CSS3</span>
+                            <span>JavaScript</span>
+                            <span>Chart.js</span>
+                        </div>
+                    </div>
+                    
+                    <div class="project-card">
+                        <h4>Generadores de Números Aleatorios</h4>
+                        <p>Implementación de LCG, Box-Muller y generadores cuánticos con análisis estadístico</p>
+                        <div class="project-tech">
+                            <span>Python</span>
+                            <span>NumPy</span>
+                            <span>Matplotlib</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="content-section">
+            <div class="section-header">
+                <h2><i class="fas fa-envelope"></i> Contacto</h2>
+                <p>Conecta conmigo para colaboraciones o consultas</p>
+            </div>
+            
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <span>escobedoarapakenyiblanca@gmail.com</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-github"></i>
+                        <span>github.com/blanquita777</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-linkedin"></i>
+                        <span>linkedin.com/in/blanquita777</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>Dashboard de Estadística Computacional</h4>
+                <p>Herramienta educativa para el aprendizaje de algoritmos de simulación</p>
+            </div>
+            <div class="footer-section">
+                <h4>Enlaces Rápidos</h4>
+                <ul>
+                    <li><a href="#home">Inicio</a></li>
+                    <li><a href="#courses">Cursos</a></li>
+                    <li><a href="#portfolio">Portafolio</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Tecnologías</h4>
+                <p>HTML5, CSS3, JavaScript, Chart.js, Math.js</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Dashboard de Estadística Computacional. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- PDF Viewer Modal -->
+    <div id="pdf-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="pdf-title">Visualizador de PDF</h3>
+                <button class="modal-close" onclick="closePDFModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="pdf-controls">
+                    <button onclick="previousPage()" class="btn btn-secondary">
+                        <i class="fas fa-chevron-left"></i> Anterior
+                    </button>
+                    <span id="page-info">Página 1 de 1</span>
+                    <button onclick="nextPage()" class="btn btn-secondary">
+                        Siguiente <i class="fas fa-chevron-right"></i>
+                    </button>
+                    <button onclick="downloadPDF()" class="btn btn-primary">
+                        <i class="fas fa-download"></i> Descargar
+                    </button>
+                </div>
+                <canvas id="pdf-canvas"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="topics.js"></script>
+    <script src="simple-nav.js"></script>
+    <script src="exercises.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- Script de prueba para navegación -->
+    <script>
+        console.log('Script de prueba cargado');
+        
+        // Función de prueba simple
+        function testNavigation() {
+            console.log('Probando navegación...');
+            const sections = document.querySelectorAll('.content-section');
+            console.log('Secciones encontradas:', sections.length);
+            
+            sections.forEach((section, index) => {
+                console.log(`Sección ${index}:`, section.id, section.classList.contains('active'));
+            });
+        }
+        
+        // Ejecutar prueba después de un breve delay
+        setTimeout(testNavigation, 1000);
+        
+        // También probar navegación directa
+        window.testNav = function(sectionId) {
+            console.log('Navegación de prueba a:', sectionId);
+            navigateToSection(sectionId);
+        };
+        
+        // Función de prueba para verificar que todo funciona
+        window.testAll = function() {
+            console.log('=== PRUEBA COMPLETA DE NAVEGACIÓN ===');
+            
+            // Verificar secciones
+            const sections = document.querySelectorAll('.content-section');
+            console.log('Secciones encontradas:', sections.length);
+            
+            sections.forEach((section, index) => {
+                console.log(`Sección ${index}:`, section.id, section.classList.contains('active'));
+            });
+            
+            // Verificar enlaces de navegación
+            const navLinks = document.querySelectorAll('[data-section]');
+            console.log('Enlaces de navegación encontrados:', navLinks.length);
+            
+            navLinks.forEach((link, index) => {
+                console.log(`Enlace ${index}:`, link.getAttribute('data-section'), link.textContent.trim());
+            });
+            
+            // Verificar temas
+            console.log('Verificando temas...');
+            if (typeof topics !== 'undefined') {
+                console.log('Variable topics disponible:', Object.keys(topics));
+            } else {
+                console.error('Variable topics no está disponible');
+            }
+            
+            // Probar navegación
+            console.log('Probando navegación a "courses"...');
+            navigateToSection('courses');
+            
+            setTimeout(() => {
+                console.log('Probando navegación a "portfolio"...');
+                navigateToSection('portfolio');
+            }, 1000);
+        };
+        
+        // Función para probar carga de temas
+        window.testTopics = function() {
+            console.log('=== PRUEBA DE CARGA DE TEMAS ===');
+            
+            if (typeof topics !== 'undefined') {
+                console.log('Temas disponibles:', Object.keys(topics));
+                
+                // Probar carga del primer tema
+                const firstTopic = Object.keys(topics)[0];
+                console.log('Probando carga del tema:', firstTopic);
+                loadTopicContent(firstTopic);
+            } else {
+                console.error('Variable topics no está disponible');
+            }
+        };
+        
+        // Función de debug completa
+        window.debugDashboard = function() {
+            console.log('=== DEBUG COMPLETO DEL DASHBOARD ===');
+            
+            // 1. Verificar scripts cargados
+            console.log('1. Scripts cargados:');
+            console.log('- topics.js:', typeof topics !== 'undefined');
+            console.log('- simple-nav.js:', typeof navigateToSection !== 'undefined');
+            console.log('- exercises.js:', typeof exercises !== 'undefined');
+            console.log('- Chart.js:', typeof Chart !== 'undefined');
+            
+            // 2. Verificar elementos del DOM
+            console.log('2. Elementos del DOM:');
+            console.log('- Secciones:', document.querySelectorAll('.content-section').length);
+            console.log('- Enlaces de navegación:', document.querySelectorAll('[data-section]').length);
+            console.log('- Enlaces de temas:', document.querySelectorAll('[data-topic]').length);
+            console.log('- Área de contenido:', document.querySelector('.topic-content') ? 'SÍ' : 'NO');
+            
+            // 3. Verificar temas
+            if (typeof topics !== 'undefined') {
+                console.log('3. Temas disponibles:', Object.keys(topics));
+                console.log('4. Primer tema:', topics[Object.keys(topics)[0]]);
+            } else {
+                console.error('3. Variable topics NO disponible');
+            }
+            
+            // 4. Probar navegación
+            console.log('4. Probando navegación...');
+            navigateToSection('courses');
+            
+            // 5. Probar carga de tema
+            if (typeof topics !== 'undefined' && Object.keys(topics).length > 0) {
+                console.log('5. Probando carga de tema...');
+                loadTopicContent(Object.keys(topics)[0]);
+            }
+        };
+        
+        // Función simple para probar navegación
+        window.testNav = function(sectionId) {
+            console.log('Probando navegación a:', sectionId);
+            navigateToSection(sectionId);
+        };
+        
+        // Función para probar temas
+        window.testTopic = function(topicId) {
+            console.log('Probando tema:', topicId);
+            loadTopicContent(topicId);
+        };
+    </script>
+</body>
+</html>

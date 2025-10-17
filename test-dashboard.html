@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Dashboard</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .test-section { margin: 20px 0; padding: 20px; border: 1px solid #ccc; }
+        .test-button { padding: 10px 20px; margin: 5px; background: #007bff; color: white; border: none; cursor: pointer; }
+        .test-button:hover { background: #0056b3; }
+        .test-results { margin: 10px 0; padding: 10px; background: #f8f9fa; border: 1px solid #dee2e6; }
+    </style>
+</head>
+<body>
+    <h1>Test Dashboard - Verificación de Funcionalidad</h1>
+    
+    <div class="test-section">
+        <h2>1. Verificar Scripts Cargados</h2>
+        <button class="test-button" onclick="testScripts()">Verificar Scripts</button>
+        <div id="scripts-results" class="test-results"></div>
+    </div>
+    
+    <div class="test-section">
+        <h2>2. Verificar Elementos DOM</h2>
+        <button class="test-button" onclick="testDOM()">Verificar DOM</button>
+        <div id="dom-results" class="test-results"></div>
+    </div>
+    
+    <div class="test-section">
+        <h2>3. Probar Navegación</h2>
+        <button class="test-button" onclick="testNavigation()">Probar Navegación</button>
+        <div id="nav-results" class="test-results"></div>
+    </div>
+    
+    <div class="test-section">
+        <h2>4. Probar Temas</h2>
+        <button class="test-button" onclick="testTopics()">Probar Temas</button>
+        <div id="topics-results" class="test-results"></div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="topics.js"></script>
+    <script src="simple-nav.js"></script>
+    <script src="exercises.js"></script>
+    
+    <script>
+        function testScripts() {
+            const results = document.getElementById('scripts-results');
+            let html = '<h3>Resultados de Scripts:</h3>';
+            
+            // Verificar topics
+            if (typeof topics !== 'undefined') {
+                html += '<p>✅ topics.js: CARGADO</p>';
+                html += `<p>Temas disponibles: ${Object.keys(topics).length}</p>`;
+            } else {
+                html += '<p>❌ topics.js: NO CARGADO</p>';
+            }
+            
+            // Verificar simple-nav
+            if (typeof navigateToSection !== 'undefined') {
+                html += '<p>✅ simple-nav.js: CARGADO</p>';
+            } else {
+                html += '<p>❌ simple-nav.js: NO CARGADO</p>';
+            }
+            
+            // Verificar exercises
+            if (typeof exercises !== 'undefined') {
+                html += '<p>✅ exercises.js: CARGADO</p>';
+            } else {
+                html += '<p>❌ exercises.js: NO CARGADO</p>';
+            }
+            
+            results.innerHTML = html;
+        }
+        
+        function testDOM() {
+            const results = document.getElementById('dom-results');
+            let html = '<h3>Resultados de DOM:</h3>';
+            
+            // Verificar secciones
+            const sections = document.querySelectorAll('.content-section');
+            html += `<p>Secciones encontradas: ${sections.length}</p>`;
+            
+            // Verificar enlaces de navegación
+            const navLinks = document.querySelectorAll('[data-section]');
+            html += `<p>Enlaces de navegación: ${navLinks.length}</p>`;
+            
+            // Verificar enlaces de temas
+            const topicLinks = document.querySelectorAll('[data-topic]');
+            html += `<p>Enlaces de temas: ${topicLinks.length}</p>`;
+            
+            // Verificar área de contenido
+            const contentArea = document.querySelector('.topic-content');
+            html += `<p>Área de contenido: ${contentArea ? 'SÍ' : 'NO'}</p>`;
+            
+            results.innerHTML = html;
+        }
+        
+        function testNavigation() {
+            const results = document.getElementById('nav-results');
+            let html = '<h3>Resultados de Navegación:</h3>';
+            
+            try {
+                // Probar navegación a courses
+                navigateToSection('courses');
+                html += '<p>✅ Navegación a "courses": FUNCIONA</p>';
+            } catch (error) {
+                html += `<p>❌ Navegación a "courses": ERROR - ${error.message}</p>`;
+            }
+            
+            try {
+                // Probar navegación a portfolio
+                navigateToSection('portfolio');
+                html += '<p>✅ Navegación a "portfolio": FUNCIONA</p>';
+            } catch (error) {
+                html += `<p>❌ Navegación a "portfolio": ERROR - ${error.message}</p>`;
+            }
+            
+            results.innerHTML = html;
+        }
+        
+        function testTopics() {
+            const results = document.getElementById('topics-results');
+            let html = '<h3>Resultados de Temas:</h3>';
+            
+            if (typeof topics !== 'undefined') {
+                const topicKeys = Object.keys(topics);
+                html += `<p>Temas disponibles: ${topicKeys.join(', ')}</p>`;
+                
+                // Probar carga del primer tema
+                try {
+                    loadTopicContent(topicKeys[0]);
+                    html += `<p>✅ Carga del tema "${topicKeys[0]}": FUNCIONA</p>`;
+                } catch (error) {
+                    html += `<p>❌ Carga del tema "${topicKeys[0]}": ERROR - ${error.message}</p>`;
+                }
+            } else {
+                html += '<p>❌ Variable topics no está disponible</p>';
+            }
+            
+            results.innerHTML = html;
+        }
+        
+        // Ejecutar tests automáticamente al cargar
+        window.addEventListener('load', function() {
+            console.log('Página cargada, ejecutando tests automáticos...');
+            setTimeout(() => {
+                testScripts();
+                testDOM();
+                testNavigation();
+                testTopics();
+            }, 1000);
+        });
+    </script>
+</body>
+</html>
